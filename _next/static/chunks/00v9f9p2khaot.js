@@ -1,0 +1,28 @@
+(()=>{"use strict";(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,4536,a=>{var b=a.i(90072),c=a.i(54090);let d=`
+${c.T}attribute vec3 iA, iB; attribute vec2 iT; attribute float iW, iC;
+uniform vec2 uRes; uniform float uPx, uScale, uLift, uRise, uCap, uDrop;
+float up(float t){ return uLift + (t<900. ? min(t,uCap)*uRise : uCap*uRise); }
+varying float vT, vC, vSide, vHalf;
+void main(){
+  mat4 m = projectionMatrix * viewMatrix * modelMatrix;
+  vec4 a = m*vec4(wp(iA+vec3(0.,up(iT.x),0.)),1.), b = m*vec4(wp(iB+vec3(0.,up(iT.y),0.)),1.);
+  float ta=iT.x, tb=iT.y, n=1e-7;
+  if((a.w<n && b.w<n) || iW<=0. || (uDrop>.5 && max(iT.x,iT.y)>900.)){ gl_Position=vec4(2.,2.,2.,1.); return; }
+  if(a.w<n){ float k=(n-a.w)/(b.w-a.w); a=mix(a,b,k); ta=mix(ta,tb,k); }
+  if(b.w<n){ float k=(n-b.w)/(a.w-b.w); b=mix(b,a,k); tb=mix(tb,ta,k); }
+  vec2 d = b.xy/b.w*uRes - a.xy/a.w*uRes; float L=length(d); d = L>1e-4 ? d/L : vec2(1.,0.);
+  float w = max(iW*uPx*uScale, 1.);
+  vHalf = w*.5+.75;
+  vec4 p = mix(a,b,position.x);
+  p.xy += (vec2(-d.y,d.x)*position.y*vHalf + d*(position.x*2.-1.)*w*.35)/uRes*p.w;
+  vT = mix(ta,tb,position.x); vC=iC; vSide=position.y*vHalf;
+  gl_Position = p;
+}`;a.s(["H",0,function(a,c,e,f={},g="",h=!1){let i=new b.Kx;i.setAttribute("position",new b.f5(new Float32Array([0,-1,0,1,-1,0,1,1,0,0,1,0]),3)),i.setIndex([0,1,2,0,2,3]),i.setAttribute("iA",new b.VZ(c.a,3)),i.setAttribute("iB",new b.VZ(c.b,3)),i.setAttribute("iT",new b.VZ(c.t,2)),i.setAttribute("iW",new b.VZ(c.w,1)),i.setAttribute("iC",new b.VZ(c.c,1)),i.instanceCount=c.w.length;let j=new b.Zg({transparent:!0,depthWrite:!1,side:b.Vs,blending:h?b.tq:b.F_,uniforms:{uRes:a.res,uPx:a.px,uScale:{value:1},uLift:{value:0},uRise:{value:0},uCap:{value:0},uDrop:{value:0},...f},vertexShader:d,fragmentShader:`varying float vT,vC,vSide,vHalf; ${g}
+      void main(){ vec4 col=vec4(1.); ${e}
+      col.a *= smoothstep(vHalf, vHalf-1.25, abs(vSide)); if(col.a<.004) discard; gl_FragColor=col; }`}),k=new b.kE(i,j);return k.frustumCulled=!1,k},"K",0,function(a,b=1,c=0,d=()=>0){let e=a.reduce((a,b)=>a+Math.max(0,b.length-1),0),f={a:new Float32Array(3*e),b:new Float32Array(3*e),t:new Float32Array(2*e),w:new Float32Array(e).fill(b),c:new Float32Array(e)},g=0;return a.forEach((a,b)=>{let e=0;for(let h=1;h<a.length;h++,g++)f.a.set([a[h-1][0],c,-a[h-1][1]],3*g),f.b.set([a[h][0],c,-a[h][1]],3*g),f.t[2*g]=e,e+=Math.hypot(a[h][0]-a[h-1][0],a[h][1]-a[h-1][1]),f.t[2*g+1]=e,f.c[g]=d(b)}),f},"P",0,function(a,d,e,f,g={},h="",i=.002){let j=d.length/2,k=new Float32Array(3*j);for(let a=0;a<j;a++)k.set([d[2*a],i,-d[2*a+1]],3*a);let l=new b.ld;l.setAttribute("position",new b.f5(k,3));let m=new b.Zg({transparent:!0,depthWrite:!1,uniforms:{uPx:a.px,uSize:{value:e},...g},vertexShader:`${c.T}uniform float uPx,uSize; varying vec3 vP; void main(){ vP=position; gl_PointSize=uSize*uPx; gl_Position=projectionMatrix*modelViewMatrix*vec4(wp(position),1.); }`,fragmentShader:`varying vec3 vP; ${h} void main(){ float r=length(gl_PointCoord-.5)*2.; vec4 col=vec4(1.); ${f} col.a*=smoothstep(1.,.75,r); if(col.a<.01) discard; gl_FragColor=col; }`}),n=new b.sy(l,m);return n.frustumCulled=!1,n},"V",0,a=>{let c=new b.Es(a);return`vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})`},"X",0,function(a,c=1){let d=new b.Es(a);return`col=vec4(${d.r.toFixed(4)},${d.g.toFixed(4)},${d.b.toFixed(4)},${c.toFixed(3)});`},"c",0,function(a){return a.map(a=>{let c=new b.Ow(a[0].map(a=>new b.wq(a[0],a[1])));return c.holes=a.slice(1).map(a=>new b.pA(a.map(a=>new b.wq(a[0],a[1])))),c})}])},96545,a=>{let b;var c=a.i(90072),d=a.i(26751),e=a.i(52782),f=a.i(54090),g=a.i(4536);class h extends f.W{pitch=31;bearing=-8;tight=.86;blend={value:0};goal=0;async load(){let[a,h]=await Promise.all([b??=async function(){let a=document.createElement("canvas");a.width=a.height=1536;let b=a.getContext("2d");for(let[a,c]of(b.fillStyle="black",b.fillRect(0,0,1536,1536),b.globalCompositeOperation="lighter",(await Promise.all(["walk","buffer"].map(a=>(0,d.T)("/studies/"+a+".geojson")))).entries())){let d=c?.features[0].geometry;if(d?.type!=="MultiPolygon")throw Error("Missing coverage polygon");for(let c of(b.fillStyle=0===a?"#00ff00":"#ff0000",d.coordinates)){for(let a of(b.beginPath(),c))a.forEach((a,c)=>{let[d,e]=(0,f.f)(a),g=1536*(.5+d/36),h=1536*(.5-e/36);0===c?b.moveTo(g,h):b.lineTo(g,h)}),b.closePath();b.fill("evenodd")}}return a}(),(0,f.Z)("city")]),i=new c.CQ(36,36,10,10).rotateX(-Math.PI/2),j=new c.kE(i,new c.Zg({transparent:!0,depthWrite:!1,uniforms:{areas:{value:new c.Nk(a)},circle:this.blend},vertexShader:f.T+"varying vec2 coord; void main(){coord=uv;gl_Position=projectionMatrix*viewMatrix*vec4(wp(position),1.);}",fragmentShader:`uniform sampler2D areas; uniform float circle; varying vec2 coord;
+        void main(){
+          vec2 mask=texture2D(areas,coord).gr;
+          float a=mix(mask.x,mask.y,circle);
+          vec3 c=mix(vec3(.21,.80,.60),vec3(1.,.65,.29),circle);
+          gl_FragColor=vec4(c,.79*a);
+        }`}));j.frustumCulled=!1,this.scene.add(j,(0,g.H)(this,(0,g.K)(h.boundary,1.4),(0,g.X)("#bbd8d2",.65)));let k=e._.find(a=>"C"===a.name);this.label("Site C · proposed",(0,f.b)((0,f.f)(k.center)),"tag-recommended")}view(a){this.goal=+(5===a.mode),this.wake()}tick(a){let b=this.goal-this.blend.value;return this.still||.002>Math.abs(b)?(this.blend.value=this.goal,!1):(this.blend.value+=b*(1-Math.exp(-(10*a))),!0)}}a.s(["CoverageScene",0,h])}]);})()
