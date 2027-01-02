@@ -1,0 +1,1 @@
+import{Q as e}from"./index-CPttyjqM.js";var t=e();function n(){let[e,n]=t.useState(null),[r,i]=t.useState(0);return t.useLayoutEffect(()=>{if(!e)return;i(e.clientWidth);let t=new ResizeObserver(([e])=>i(Math.round(e.contentRect.width)));return t.observe(e),()=>t.disconnect()},[e]),[n,r]}export{n as t};
